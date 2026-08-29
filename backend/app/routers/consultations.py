@@ -1,0 +1,125 @@
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel
+from typing import List, Dict, Any, Optional
+from backend.app.database.mock_db import DOCTORS_DB
+from backend.app.services.ai.orchestrator import ai_orchestrator
+from backend.app.services.ai.doctor_handoff import doctor_handoff_service
+
+router = APIRouter(prefix="/consultations", tags=["Consultations"])
+
+# In-memory appointments list
+APPOINTMENTS: List[Dict[str, Any]] = [
+    {
+        "id": "appt_01",
+        "patient_email": "patient@medinova.com",
+        "patient_name": "Bhavin Patel",
+        "doctor_id": "doc_002",
+        "doctor_name": "Dr. Anjali Sharma",
+        "specialty": "General Physician",
+        "time": "30/08/2026 11:00 AM",
+        "status": "UPCOMING",
+        "ai_summary": None,
+        "is_verified": False,
+        "notes": ""
+    }
+]
+
+class ChatMessage(BaseModel):
+    message: str
+    history: List[Dict[str, str]]
+
+class BookRequest(BaseModel):
+    patient_email: str
+    patient_name: str
+    doctor_id: str
+    time: str
+
+class GenerateHandoffRequest(BaseModel):
+    appointment_id: str
+    history: List[Dict[str, str]]
+
+class VerifyHandoffRequest(BaseModel):
+    appointment_id: str
+    action: str # VERIFIED, EDITED, REJECTED
+    custom_summary: Optional[Dict[str, Any]] = None
+    prescription_notes: Optional[str] = None
+
+@router.post("/book")
+def book_appointment(req: BookRequest):
+    doctor = next((d for d in DOCTORS_DB if d["id"] == req.doctor_id), None)
+    if not doctor:
+        raise HTTPException(status_code=404, detail="Doctor not found")
+        
+    appt_id = f"appt_{len(APPOINTMENTS) + 1}"
+    new_appt = {
+        "id": appt_id,
+        "patient_email": req.patient_email,
+        "patient_name": req.patient_name,
+        "doctor_id": req.doctor_id,
+        "doctor_name": doctor["name"],
+        "specialty": doctor["specialization"],
+        "time": req.time,
+        "status": "UPCOMING",
+        "ai_summary": None,
+        "is_verified": False,
+        "notes": ""
+    }
+    APPOINTMENTS.append(new_appt)
+    return {"message": "Appointment booked successfully", "appointment": new_appt}
+
+@router.get("/appointments")
+def get_appointments(email: str, role: str):
+    role_upper = role.upper()
+    if role_upper == "PATIENT":
+        user_appts = [a for a in APPOINTMENTS if a["patient_email"] == email]
+    elif role_upper == "DOCTOR":
+        doc = next((d for d in DOCTORS_DB if d["registration_number"] == email or d["name"].lower() in email.lower()), None)
+        doc_id = doc["id"] if doc else "doc_002"
+        user_appts = [a for a in APPOINTMENTS if a["doctor_id"] == doc_id]
+    else:
+        user_appts = APPOINTMENTS
+    return {"appointments": user_appts}
+
+@router.post("/chat")
+def chat_assistant(req: ChatMessage):
+    result = ai_orchestrator.chat_with_patient(req.message, req.history)
+    return result
+
+@router.post("/generate-handoff")
+def generate_handoff(req: GenerateHandoffRequest):
+    appt = next((a for a in APPOINTMENTS if a["id"] == req.appointment_id), None)
+    if not appt:
+        raise HTTPException(status_code=404, detail="Appointment not found")
+        
+    summary = doctor_handoff_service.generate_summary(req.history)
+    appt["ai_summary"] = summary
+    return {"status": "success", "summary": summary}
+
+@router.post("/verify-handoff")
+def verify_handoff(req: VerifyHandoffRequest):
+    appt = next((a for a in APPOINTMENTS if a["id"] == req.appointment_id), None)
+    if not appt:
+        raise HTTPException(status_code=404, detail="Appointment not found")
+        
+    action_upper = req.action.upper()
+    if action_upper == "VERIFIED":
+        appt["is_verified"] = True
+        appt["status"] = "COMPLETED"
+        if req.custom_summary:
+            appt["ai_summary"] = req.custom_summary
+        appt["notes"] = req.prescription_notes or "AI summary verified directly."
+    elif action_upper == "EDITED":
+        appt["is_verified"] = True
+        appt["status"] = "COMPLETED"
+        if req.custom_summary:
+            appt["ai_summary"] = req.custom_summary
+        appt["notes"] = req.prescription_notes or "AI summary edited by physician."
+    elif action_upper == "REJECTED":
+        appt["is_verified"] = False
+        appt["status"] = "COMPLETED"
+        appt["ai_summary"] = None
+        appt["notes"] = req.prescription_notes or "AI summary rejected by physician."
+    else:
+        raise HTTPException(status_code=400, detail="Invalid action.")
+        
+    return {"message": f"Appointment successfully {action_upper}", "appointment": appt}

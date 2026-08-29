@@ -1,0 +1,35 @@
+[
+    {
+        "id": "doc_001",
+        "name": "Dr. Ramesh Kumar",
+        "specialization": "Cardiologist",
+        "qualification": "MD, DM (Cardiology)",
+        "registration_number": "TSMC/88219",
+        "experience": 15,
+        "clinic_hospital": "Apollo Hospitals",
+        "verification_status": "Verified",
+        "availability": ["Mon-Fri 09:00 AM - 01:00 PM", "Mon-Fri 04:00 PM - 06:00 PM"]
+    },
+    {
+        "id": "doc_002",
+        "name": "Dr. Anjali Sharma",
+        "specialization": "General Physician",
+        "qualification": "MBBS, MD (General Medicine)",
+        "registration_number": "DMC/44391",
+        "experience": 10,
+        "clinic_hospital": "Care Hospitals",
+        "verification_status": "Verified",
+        "availability": ["Mon-Sat 10:00 AM - 04:00 PM"]
+    },
+    {
+        "id": "doc_003",
+        "name": "Dr. Vivek Mehta",
+        "specialization": "Pediatrician",
+        "qualification": "MD (Pediatrics)",
+        "registration_number": "MCI/12998",
+        "experience": 12,
+        "clinic_hospital": "Continental Hospitals",
+        "verification_status": "Verified",
+        "availability": ["Mon-Fri 11:00 AM - 02:00 PM"]
+    }
+]

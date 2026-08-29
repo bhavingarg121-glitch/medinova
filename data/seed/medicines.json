@@ -1,0 +1,90 @@
+[
+    {
+        "id": "med_001",
+        "brand_name": "Azee 500",
+        "generic_name": "Azithromycin",
+        "salt": "Azithromycin Dihydrate",
+        "strength": "500 mg",
+        "manufacturer": "Cipla Ltd",
+        "dosage_form": "Tablet",
+        "category": "Antibiotic",
+        "uses": [
+            "Bacterial infections of the tonsils, sinuses, throat, middle ear, lungs, skin, and soft tissues.",
+            "Sexually transmitted diseases like urethritis and cervicitis."
+        ],
+        "warnings": [
+            "Do not use if you have history of cholestatic jaundice or hepatic dysfunction.",
+            "May cause QT interval prolongation. Use with caution in patients with cardiac arrhythmias.",
+            "Complete the full course of treatment as prescribed, even if you feel better early."
+        ],
+        "storage": "Store below 30°C. Protect from moisture and light. Keep out of reach of children.",
+        "prescription_status": "Rx (Prescription Only)",
+        "country": "India"
+    },
+    {
+        "id": "med_002",
+        "brand_name": "Calpol 650",
+        "generic_name": "Paracetamol",
+        "salt": "Paracetamol / Acetaminophen",
+        "strength": "650 mg",
+        "manufacturer": "GlaxoSmithKline Pharmaceuticals Ltd",
+        "dosage_form": "Tablet",
+        "category": "Analgesic / Antipyretic",
+        "uses": [
+            "Relief of mild to moderate pain (headache, toothache, backache, periods, muscle pain).",
+            "Reducing fever."
+        ],
+        "warnings": [
+            "Do not exceed the recommended daily dose of 4g. Overdose can cause severe liver damage.",
+            "Do not take with other medicines containing paracetamol.",
+            "Avoid alcohol while taking this medicine."
+        ],
+        "storage": "Store in a cool, dry place. Keep below 25°C.",
+        "prescription_status": "OTC (Over The Counter)",
+        "country": "India"
+    },
+    {
+        "id": "med_003",
+        "brand_name": "Glycomet 500",
+        "generic_name": "Metformin",
+        "salt": "Metformin Hydrochloride",
+        "strength": "500 mg",
+        "manufacturer": "USV Private Ltd",
+        "dosage_form": "Tablet",
+        "category": "Anti-diabetic",
+        "uses": [
+            "Management of Type 2 Diabetes Mellitus.",
+            "Improve insulin sensitivity and lower blood glucose."
+        ],
+        "warnings": [
+            "Risk of lactic acidosis, a rare but serious metabolic complication.",
+            "Not recommended in patients with severe renal impairment (eGFR < 30 mL/min).",
+            "Monitor kidney and liver functions periodically."
+        ],
+        "storage": "Store at room temperature (15-30°C) in a dry place.",
+        "prescription_status": "Rx (Prescription Only)",
+        "country": "India"
+    },
+    {
+        "id": "med_004",
+        "brand_name": "Eco-Aspirin 75",
+        "generic_name": "Aspirin",
+        "salt": "Acetylsalicylic Acid",
+        "strength": "75 mg",
+        "manufacturer": "USV Private Ltd",
+        "dosage_form": "Tablet",
+        "category": "Antiplatelet / Blood Thinner",
+        "uses": [
+            "Prevention of cardiovascular events (heart attacks, strokes) in high-risk patients.",
+            "Management of acute myocardial infarction."
+        ],
+        "warnings": [
+            "Can cause gastrointestinal bleeding and ulcers. Use with caution in patients with history of ulcers.",
+            "Avoid in children under 16 due to the risk of Reye's syndrome.",
+            "Inform doctor if you have bleeding disorders, asthma, or kidney issues."
+        ],
+        "storage": "Store below 25°C in a dry place.",
+        "prescription_status": "Rx (Prescription Only)",
+        "country": "India"
+    }
+]

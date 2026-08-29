@@ -1,0 +1,32 @@
+[
+    {
+        "id": "hosp_001",
+        "name": "Apollo Hospitals, Jubilee Hills",
+        "location": "Jubilee Hills, Hyderabad",
+        "distance_km": 2.4,
+        "specialties": ["Cardiology", "Neurology", "Oncology", "Emergency Care"],
+        "emergency_facility": true,
+        "contact": "+91 40 2360 7777",
+        "verification_status": "Verified"
+    },
+    {
+        "id": "hosp_002",
+        "name": "Care Hospitals, Gachibowli",
+        "location": "Gachibowli, Hyderabad",
+        "distance_km": 4.1,
+        "specialties": ["Orthopedics", "Gastroenterology", "Nephrology", "Trauma Care"],
+        "emergency_facility": true,
+        "contact": "+91 40 6165 6565",
+        "verification_status": "Verified"
+    },
+    {
+        "id": "hosp_003",
+        "name": "Continental Hospitals",
+        "location": "IT District, Gachibowli, Hyderabad",
+        "distance_km": 6.8,
+        "specialties": ["Cardiology", "Pulmonology", "Pediatrics", "Critical Care"],
+        "emergency_facility": true,
+        "contact": "+91 40 6700 0000",
+        "verification_status": "Verified"
+    }
+]

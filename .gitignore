@@ -1,0 +1,21 @@
+# Android build outputs and IDE files
+**/build/
+**/.gradle/
+**/local.properties
+**/.idea/
+**/*.apk
+**/*.aar
+
+# Python files
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+**/.pytest_cache/
+**/env/
+**/venv/
+**/.env
+
+# OS files
+.DS_Store
+Thumbs.db
